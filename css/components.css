@@ -23,6 +23,12 @@
   cursor: pointer;
   white-space: nowrap;
 }
+.btn svg {
+  transition:transform var(--dur-normal) var(--ease-out-expo);
+}
+.btn:active { transform:translateY(0) scale(.98); }
+.btn:hover svg,.btn:focus-visible svg { transform:translateX(3px); }
+.btn:focus-visible { outline:2px solid var(--color-accent); outline-offset:3px; }
 
 .btn-primary {
   background-color: var(--color-accent);
@@ -61,6 +67,11 @@
   border-color: var(--color-accent);
   color: var(--color-accent);
   transform: translateY(-1px);
+}
+@media (prefers-reduced-motion:reduce) {
+  .btn,.btn svg { transition:none !important; }
+  .btn:hover,.btn:focus-visible,.btn:active { transform:none; }
+  .btn:hover svg,.btn:focus-visible svg { transform:none; }
 }
 
 /* ── Tag / pill ──────────────────────────────────────────────── */
