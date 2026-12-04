@@ -20,11 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
   <!-- Styles (order matters) -->
-  <link rel="stylesheet" href="css/tokens.css?v=20261204-interaction-refinements-7" />
+  <link rel="stylesheet" href="css/tokens.css?v=20261204-project-navigator-8" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css?v=20261204-interaction-refinements-7" />
-  <link rel="stylesheet" href="css/sections.css?v=20261204-interaction-refinements-7" />
+  <link rel="stylesheet" href="css/components.css?v=20261204-project-navigator-8" />
+  <link rel="stylesheet" href="css/sections.css?v=20261204-project-navigator-8" />
   <link rel="stylesheet" href="css/animations.css" />
 
   <!-- Hero keyframe (inline so it's ready before any JS runs) -->
@@ -236,6 +236,21 @@
             <span class="showcase-heading__note" data-project-count>10 projects</span>
           </div>
           <p class="constellation-stage__hint">Select a project node to preview the work and open its case study.</p>
+          <div class="project-navigator" id="project-navigator" aria-label="Project navigator">
+            <div class="project-navigator__orbit" aria-hidden="true">
+              <span class="project-navigator__marker"></span>
+              <span class="project-navigator__index" data-navigator-index>--</span>
+            </div>
+            <div class="project-navigator__readout" aria-live="polite" aria-atomic="true">
+              <span class="project-navigator__category" data-navigator-category>CONSTELLATION GUIDE</span>
+              <strong class="project-navigator__title" data-navigator-title>Choose a project to begin</strong>
+              <span class="project-navigator__track" aria-hidden="true"><span data-navigator-progress></span></span>
+            </div>
+            <div class="project-navigator__controls">
+              <button type="button" data-navigator-step="-1" aria-label="Open previous project">Prev</button>
+              <button type="button" data-navigator-step="1" aria-label="Open next project">Next</button>
+            </div>
+          </div>
           <div id="project-grid" class="project-constellations" role="list" aria-label="Interactive project index">
 
           <!-- App Activity Dashboard -->
@@ -586,7 +601,7 @@
   </div>
 
   <!-- -- Scripts ----------------------------------------------- -->
-  <script defer src="js/portfolio.js?v=20261204-interaction-refinements-7"></script>
+  <script defer src="js/portfolio.js?v=20261204-project-navigator-8"></script>
 
   <!-- Portrait tilt — mouse parallax, respects prefers-reduced-motion -->
   <script>
@@ -632,4 +647,5 @@
 
 </body>
 </html>
+
 

@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    PORTFOLIO — Single bundled script (no ES modules)
    Works over file:// and any static host without a build step.
    ============================================================ */
@@ -529,6 +529,54 @@
     if (count) count.textContent = String(visible.length).padStart(2, '0') + (visible.length === 1 ? ' project' : ' projects');
   }
 
+  var projectNavigatorCurrentId = null;
+
+  function getNavigatorStars() {
+    return Array.prototype.slice.call(document.querySelectorAll('#project-grid .project-star')).filter(function (star) {
+      return !star.closest('.constellation').hidden && star.dataset.hidden !== 'true';
+    });
+  }
+
+  function resetProjectNavigator() {
+    var navigator = document.getElementById('project-navigator');
+    if (!navigator) return;
+    projectNavigatorCurrentId = null;
+    navigator.classList.remove('has-selection', 'is-changing');
+    navigator.style.setProperty('--navigator-angle', '0deg');
+    navigator.style.setProperty('--navigator-progress', '0%');
+    navigator.querySelector('[data-navigator-index]').textContent = '--';
+    navigator.querySelector('[data-navigator-category]').textContent = 'CONSTELLATION GUIDE';
+    navigator.querySelector('[data-navigator-title]').textContent = 'Choose a project to begin';
+  }
+
+  function updateProjectNavigator(project, trigger) {
+    var navigator = document.getElementById('project-navigator');
+    if (!navigator || !project || !trigger) return;
+    var stars = getNavigatorStars();
+    var index = stars.indexOf(trigger);
+    if (index < 0 || !stars.length) return;
+    projectNavigatorCurrentId = project.id;
+    navigator.classList.remove('is-changing');
+    void navigator.offsetWidth;
+    navigator.classList.add('has-selection', 'is-changing');
+    navigator.style.setProperty('--navigator-angle', ((index / stars.length) * 360) + 'deg');
+    navigator.style.setProperty('--navigator-progress', (((index + 1) / stars.length) * 100) + '%');
+    navigator.querySelector('[data-navigator-index]').textContent = String(index + 1).padStart(2, '0');
+    navigator.querySelector('[data-navigator-category]').textContent = project.category.toUpperCase() + ' / ' + String(index + 1).padStart(2, '0') + ' OF ' + String(stars.length).padStart(2, '0');
+    navigator.querySelector('[data-navigator-title]').textContent = project.title;
+    window.setTimeout(function () { navigator.classList.remove('is-changing'); }, 420);
+  }
+
+  function stepProjectNavigator(direction) {
+    var stars = getNavigatorStars();
+    if (!stars.length) return;
+    var current = stars.findIndex(function (star) { return star.getAttribute('aria-expanded') === 'true' || star.dataset.id === projectNavigatorCurrentId; });
+    var next = (current + direction + stars.length) % stars.length;
+    var trigger = stars[next];
+    var project = PROJECTS.find(function (item) { return item.id === trigger.dataset.id; });
+    if (project) showProjectDetail(project, trigger);
+  }
+
   function showProjectDetail(project, trigger) {
     var constellation = trigger.closest('.constellation');
     var panel = constellation.querySelector('.project-detail');
@@ -549,6 +597,7 @@
       }
     });
     trigger.setAttribute('aria-expanded', 'true');
+    updateProjectNavigator(project, trigger);
     panel.classList.remove('is-visible');
     panel.setAttribute('aria-hidden', 'false');
     panel.inert = false;
@@ -725,7 +774,9 @@
     document.querySelectorAll('#project-grid .project-detail').forEach(function (panel) {
       panel.classList.remove('is-visible');
       panel.setAttribute('aria-hidden', 'true');
+      panel.inert = true;
     });
+    resetProjectNavigator();
     refreshLockerCount();
   }
 
@@ -886,6 +937,14 @@
 
     var grid = document.getElementById('project-grid');
     if (!grid) return;
+
+    var navigator = document.getElementById('project-navigator');
+    if (navigator) {
+      navigator.addEventListener('click', function (e) {
+        var step = e.target.closest('[data-navigator-step]');
+        if (step) stepProjectNavigator(Number(step.dataset.navigatorStep));
+      });
+    }
 
     grid.addEventListener('click', function (e) {
       var close = e.target.closest('.project-detail__close');
@@ -1120,3 +1179,4 @@
   });
 
 })();
+
