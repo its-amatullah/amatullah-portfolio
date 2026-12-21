@@ -20,13 +20,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
   <!-- Styles (order matters) -->
-  <link rel="stylesheet" href="css/tokens.css?v=20261204-project-navigator-8" />
+  <link rel="stylesheet" href="css/tokens.css?v=20261221-thumbnails" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css?v=20261204-project-navigator-8" />
-  <link rel="stylesheet" href="css/sections.css?v=20261204-project-navigator-8" />
+  <link rel="stylesheet" href="css/components.css?v=20261221-thumbnails" />
+  <link rel="stylesheet" href="css/sections.css?v=20261221-thumbnails" />
   <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/project-thumbnails.css?v=2" />
+  <link rel="stylesheet" href="css/project-thumbnails.css?v=3" />
 
   <!-- Hero keyframe (inline so it's ready before any JS runs) -->
   <style>
@@ -236,14 +236,14 @@
             </div>
             <span class="showcase-heading__note" data-project-count>10 projects</span>
           </div>
-          <p class="constellation-stage__hint">Select a thumbnail to preview the project and open its case study.</p>
+          <p class="constellation-stage__hint">Select a thumbnail to open its case study, or explore the project map below.</p>
           <div class="project-navigator" id="project-navigator" aria-label="Project navigator">
             <div class="project-navigator__orbit" aria-hidden="true">
               <span class="project-navigator__marker"></span>
               <span class="project-navigator__index" data-navigator-index>--</span>
             </div>
             <div class="project-navigator__readout" aria-live="polite" aria-atomic="true">
-              <span class="project-navigator__category" data-navigator-category>PROJECT GUIDE</span>
+              <span class="project-navigator__category" data-navigator-category>CONSTELLATION GUIDE</span>
               <strong class="project-navigator__title" data-navigator-title>Choose a project to begin</strong>
               <span class="project-navigator__track" aria-hidden="true"><span data-navigator-progress></span></span>
             </div>
@@ -602,7 +602,7 @@
   </div>
 
   <!-- -- Scripts ----------------------------------------------- -->
-  <script defer src="js/portfolio.js?v=20261221-thumbnails-1"></script>
+  <script defer src="js/portfolio.js?v=20261221-thumbnails"></script>
 
   <!-- Portrait tilt — mouse parallax, respects prefers-reduced-motion -->
   <script>
