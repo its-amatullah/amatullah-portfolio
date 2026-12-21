@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/components.css?v=20261221-thumbnails" />
   <link rel="stylesheet" href="css/sections.css?v=20261221-thumbnails" />
   <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/project-thumbnails.css?v=20261221-doodles" />
+  <link rel="stylesheet" href="css/project-thumbnails.css?v=20261221-personal" />
 
   <!-- Hero keyframe (inline so it's ready before any JS runs) -->
   <style>
@@ -206,132 +206,49 @@
     <!-- ------------------------------------------------------
          ABOUT
     ------------------------------------------------------ -->
-    <section id="about" class="section" aria-label="About Amatullah">
-      <span class="section-number" aria-hidden="true">02</span>
+    <section id="about" class="section" aria-labelledby="about-title">
       <div class="container">
-
         <header class="section-header">
           <p class="section-label reveal">About</p>
-          <h2 class="section-title reveal">Turning curiosity into ideas,<br>and ideas into experiences</h2>
+          <h2 class="section-title reveal" id="about-title">A little about me.</h2>
         </header>
 
-        <div class="about__grid">
-
-          <!-- Left: bio + skills -->
-          <div>
-            <div id="about-bio" class="about__bio reveal"></div>
-
-            <!-- Work Experience -->
-            <p class="about__skills-heading" style="margin-top: var(--space-10)">Experience</p>
-            <div class="about__experience reveal">
-
-              <div class="about__exp-item">
-                <div class="about__exp-meta">
-                  <span class="about__exp-role">UI/UX Designer</span>
-                  <span class="about__exp-period">Aug 2025 — Present</span>
-                </div>
-                <span class="about__exp-company">SaaS Platform — Pune</span>
-                <p class="about__exp-desc">Designing intuitive digital products and user experiences for education platforms.</p>
-              </div>
-
-              <div class="about__exp-item">
-                <div class="about__exp-meta">
-                  <span class="about__exp-role">UI Designer — Pradipti Portal</span>
-                  <span class="about__exp-period">Aug 2024 — Feb 2025</span>
-                </div>
-                <span class="about__exp-company">Airports Authority of India — Pune</span>
-                <p class="about__exp-desc">Led UI/UX for the Pradipti internship portal — research, wireframes, and high-fidelity interfaces.</p>
-              </div>
-
-              <div class="about__exp-item">
-                <div class="about__exp-meta">
-                  <span class="about__exp-role">Theme & Graphic Designer</span>
-                  <span class="about__exp-period">Mar 2024 — Apr 2024</span>
-                </div>
-                <span class="about__exp-company">Wilo Group — Pune</span>
-                <p class="about__exp-desc">Created graphics, illustrations and paintings for the "Save Water" campaign theme.</p>
-              </div>
-
-            </div>
-
-            <p class="about__skills-heading" style="margin-top: var(--space-10)">Core Skills</p>
-            <div id="about-skills" class="about__skills stagger-group">
-              <span class="tag reveal">User Interface Design</span>
-              <span class="tag reveal">User Experience</span>
-              <span class="tag reveal">Design Research</span>
-              <span class="tag reveal">Interaction Design</span>
-              <span class="tag reveal">Web Design</span>
-              <span class="tag reveal">Graphic Design</span>
-              <span class="tag reveal">HCI</span>
-              <span class="tag reveal">Wireframing</span>
-              <span class="tag reveal">Prototyping</span>
-              <span class="tag reveal">Design Systems</span>
-              <span class="tag reveal">Problem Solving</span>
-              <span class="tag reveal">Idea Generation</span>
-            </div>
-
-            <p class="about__skills-heading" style="margin-top: var(--space-10)">Tools</p>
-            <div class="about__tools reveal">
-              <table class="about__tool-table">
-                <thead>
-                  <tr><th scope="col">Category</th><th scope="col">Tools</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row"><span class="about__tool-category"><span class="about__tool-number">01</span><span>Design &amp; Prototyping</span></span></th>
-                    <td><div class="about__tool-list">
-                      <span class="about__tool"><img src="assets/icons/tools/figma.svg" alt="" aria-hidden="true" width="20" height="20"><span>Figma</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/figma.svg" alt="" aria-hidden="true" width="20" height="20"><span>FigJam</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/stitch.png" alt="" aria-hidden="true" width="20" height="20"><span>Stitch</span></span>
-                    </div></td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="about__tool-category"><span class="about__tool-number">02</span><span>AI &amp; Intelligent Workflows</span></span></th>
-                    <td><div class="about__tool-list">
-                      <span class="about__tool"><img src="assets/icons/tools/chatgpt.svg" alt="" aria-hidden="true" width="20" height="20"><span>ChatGPT</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/claude.svg" alt="" aria-hidden="true" width="20" height="20"><span>Claude</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/gemini.svg" alt="" aria-hidden="true" width="20" height="20"><span>Gemini</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/kimi.svg" alt="" aria-hidden="true" width="20" height="20"><span>Kimi</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/kiro.ico" alt="" aria-hidden="true" width="20" height="20"><span>Kiro</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/openai.svg" alt="" aria-hidden="true" width="20" height="20"><span>Codex</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/antigravity.svg" alt="" aria-hidden="true" width="20" height="20"><span>Antigravity</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/bolt.svg" alt="" aria-hidden="true" width="20" height="20"><span>Bolt</span></span>
-                    </div></td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="about__tool-category"><span class="about__tool-number">03</span><span>Development &amp; Deployment</span></span></th>
-                    <td><div class="about__tool-list">
-                      <span class="about__tool"><img src="assets/icons/tools/vscode.ico" alt="" aria-hidden="true" width="20" height="20"><span>VS Code</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/github.svg" alt="" aria-hidden="true" width="20" height="20"><span>GitHub</span></span>
-                      <span class="about__tool"><img src="assets/icons/tools/vercel.svg" alt="" aria-hidden="true" width="20" height="20"><span>Vercel</span></span>
-                    </div></td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="about__tool-category"><span class="about__tool-number">04</span><span>Productivity &amp; Collaboration</span></span></th>
-                    <td><div class="about__tool-list">
-                      <span class="about__tool"><img src="assets/icons/tools/notion.svg" alt="" aria-hidden="true" width="20" height="20"><span>Notion</span></span>
-                    </div></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div style="margin-top: var(--space-10);" class="reveal">
-              <a href="cv/Amatullah_Andamanwala_CV_Latest.pdf" download class="btn btn-ghost" aria-label="Download resume PDF">
-                Download Resume
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </a>
-            </div>
+        <div class="about-story">
+          <figure class="about-story__portrait">
+            <img src="assets/images/portrait.png" alt="Illustrated portrait of Amatullah Andamanwala" width="480" height="520" loading="lazy">
+            <figcaption>Amatullah · Pune, India</figcaption>
+          </figure>
+          <div class="about-story__intro">
+            <h3>Hi, I’m Amatullah!</h3>
+            <p>I’m a UI/UX designer who loves connecting the dots between people, visuals, and technology. My artistic background makes me especially curious about how an idea can feel as good as it works.</p>
+            <p>I enjoy exploring a problem from different angles, sketching possibilities, and turning complex ideas into experiences that feel clear and approachable.</p>
           </div>
-
-          <!-- Right: photo -->
-          <div class="about__photo-frame reveal" data-label="Designer">
-            <div class="about__photo-wrap">
-<img src="assets/images/portrait.png" alt="Line-art portrait of Amatullah Andamanwala" class="about__photo" width="380" height="507" loading="lazy">
-            </div>
-          </div>
-
         </div>
+
+        <div class="about-story__notes">
+          <section class="about-note">
+            <span class="about-note__number" aria-hidden="true">01</span>
+            <h3>What I enjoy solving</h3>
+            <p>I’m drawn to the tricky parts of a user journey. I like finding the moments of friction, asking why they happen, and exploring simpler ways forward.</p>
+          </section>
+          <section class="about-note">
+            <span class="about-note__number" aria-hidden="true">02</span>
+            <h3>What I bring to a team</h3>
+            <p>I bring curiosity, a visual perspective, and a collaborative mindset. I enjoy sharing early ideas, listening to feedback, and refining the details together.</p>
+          </section>
+        </div>
+
+        <section class="about-beyond" aria-labelledby="beyond-title">
+          <p class="about-beyond__eyebrow">A few of my favourite things</p>
+          <h3 id="beyond-title">Beyond the screen</h3>
+          <p class="about-beyond__copy">Away from the screen, I’m drawn to art, board games, adventures, and music. Each offers a different way to play, notice patterns, or find a fresh perspective.</p>
+          <div class="about-interests">
+            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 26C4 15 13 6 25 7s19 8 17 16c-2 6-8 5-12 4-4-1-7 2-5 6 2 4-2 7-7 5C12 36 9 32 7 26Z"/><circle cx="17" cy="17" r="2"/><circle cx="25" cy="13" r="2"/><circle cx="34" cy="17" r="2"/><circle cx="14" cy="26" r="2"/></svg><span>Art</span></div>
+            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="9" width="31" height="31" rx="5" transform="rotate(-8 23 24)"/><circle cx="17" cy="18" r="1.7"/><circle cx="30" cy="29" r="1.7"/><circle cx="24" cy="23" r="1.7"/></svg><span>Board games</span></div>
+            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 36l14-21 9 13 7-10 13 18zM14 21l4 4 4-4"/><circle cx="35" cy="10" r="4"/></svg><span>Adventures</span></div>
+            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 32V12l19-5v22M19 17l19-5"/><ellipse cx="14" cy="33" rx="5" ry="3" transform="rotate(-20 14 33)"/><ellipse cx="33" cy="30" rx="5" ry="3" transform="rotate(-20 33 30)"/></svg><span>Music</span></div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -467,7 +384,7 @@
   </div>
 
   <!-- -- Scripts ----------------------------------------------- -->
-  <script defer src="js/portfolio.js?v=20261221-sky"></script>
+  <script defer src="js/portfolio.js?v=20261221-personal"></script>
 
 
 </body>
