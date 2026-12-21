@@ -319,12 +319,13 @@
      SCROLL REVEALS
   ────────────────────────────────────────────────────────── */
   function initScrollReveals() {
-    if (!('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       document.querySelectorAll('.reveal').forEach(function (el) {
         el.classList.add('is-visible');
       });
       return;
     }
+    document.documentElement.classList.add('editorial-ready');
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -425,6 +426,36 @@
       { id: 'academic', label: 'Academic', number: '02', points: [[9,40],[31,73],[57,28],[85,61]], edges: [[0,1],[1,2],[2,3]] },
       { id: 'creative', label: 'Creative', number: '03', points: [[23,35],[73,66]], edges: [[0,1]] }
     ];
+
+    // Keep a thumbnail card for every project above the constellation map.
+    var gallery = grid.cloneNode(true);
+    gallery.id = 'project-thumbnails';
+    gallery.className = 'project-grid';
+    gallery.setAttribute('aria-label', 'Project thumbnails');
+    gallery.querySelectorAll('.project-card').forEach(function (card) {
+      card.classList.remove('reveal');
+    });
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        gallery.querySelectorAll('.project-card').forEach(function (card) {
+          card.hidden = btn.dataset.filter !== 'all' && card.dataset.category !== btn.dataset.filter;
+        });
+      });
+    });
+    var navigator = document.getElementById('project-navigator');
+    if (navigator) {
+      navigator.before(gallery);
+      var mapDisclosure = document.createElement('details');
+      mapDisclosure.className = 'project-map-disclosure';
+      var summary = document.createElement('summary');
+      summary.textContent = 'Explore the interactive project map';
+      mapDisclosure.appendChild(summary);
+      navigator.before(mapDisclosure);
+      mapDisclosure.appendChild(navigator);
+      mapDisclosure.appendChild(grid);
+    } else {
+      grid.before(gallery);
+    }
 
     grid.className = 'project-constellations';
     grid.setAttribute('role', 'list');
@@ -760,24 +791,20 @@
   }
 
   function setFilter(filterId) {
-    document.querySelectorAll('.filter-btn').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.dataset.filter === filterId);
+    document.querySelectorAll('.filter-btn').forEach(function (button) {
+      var active = button.dataset.filter === filterId;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
-    document.querySelectorAll('#project-grid .constellation').forEach(function (group) {
-      var match = filterId === 'all' || group.dataset.category === filterId;
-      group.hidden = !match;
-      group.querySelectorAll('.project-star').forEach(function (star) {
-        star.dataset.hidden = match ? 'false' : 'true';
-        star.setAttribute('aria-expanded', 'false');
-      });
+    var cards = document.querySelectorAll('#project-thumbnails .project-card');
+    var count = 0;
+    cards.forEach(function (card) {
+      var visible = filterId === 'all' || card.dataset.category === filterId;
+      card.hidden = !visible;
+      if (visible) count++;
     });
-    document.querySelectorAll('#project-grid .project-detail').forEach(function (panel) {
-      panel.classList.remove('is-visible');
-      panel.setAttribute('aria-hidden', 'true');
-      panel.inert = true;
-    });
-    resetProjectNavigator();
-    refreshLockerCount();
+    var label = document.querySelector('[data-project-count]');
+    if (label) label.textContent = count + (count === 1 ? ' project' : ' projects');
   }
 
   function openModal(projectId, triggerEl) {
@@ -1168,13 +1195,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     initNav();
     initScrollSpy();
-    initSpotlight();
-    initHeroAnimation();
     renderAbout();
     initScrollReveals();
-    initRoamingMascot();
-    initProjects();
-    initCursor();
+    renderFilterBar();
+    setFilter('all');
     setCopyrightYear();
   });
 
