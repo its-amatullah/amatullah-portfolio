@@ -426,6 +426,41 @@
       { id: 'creative', label: 'Creative', number: '03', points: [[23,35],[73,66]], edges: [[0,1]] }
     ];
 
+    // Keep a thumbnail card for every project above the constellation map.
+    var gallery = grid.cloneNode(true);
+    gallery.id = 'project-thumbnails';
+    gallery.className = 'project-grid';
+    gallery.setAttribute('aria-label', 'Project thumbnails');
+    gallery.querySelectorAll('.project-card').forEach(function (card) {
+      card.classList.remove('reveal');
+      var open = function () { window.location.href = 'projects/' + card.dataset.id + '.html'; };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        gallery.querySelectorAll('.project-card').forEach(function (card) {
+          card.hidden = btn.dataset.filter !== 'all' && card.dataset.category !== btn.dataset.filter;
+        });
+      });
+    });
+    var navigator = document.getElementById('project-navigator');
+    if (navigator) {
+      navigator.before(gallery);
+      var mapDisclosure = document.createElement('details');
+      mapDisclosure.className = 'project-map-disclosure';
+      var summary = document.createElement('summary');
+      summary.textContent = 'Explore the interactive project map';
+      mapDisclosure.appendChild(summary);
+      navigator.before(mapDisclosure);
+      mapDisclosure.appendChild(navigator);
+      mapDisclosure.appendChild(grid);
+    } else {
+      grid.before(gallery);
+    }
+
     grid.className = 'project-constellations';
     grid.setAttribute('role', 'list');
     grid.setAttribute('aria-label', 'Project constellations');
@@ -492,24 +527,10 @@
         glow.setAttribute('aria-hidden', 'true');
         var preview = document.createElement('span');
         preview.className = 'project-star__label';
-        var thumbnail = document.createElement('img');
-        thumbnail.className = 'project-star__thumbnail';
-        thumbnail.src = 'assets/images/projects/' + project.id + '/thumbnail.svg';
-        thumbnail.alt = '';
-        thumbnail.width = 800;
-        thumbnail.height = 450;
-        thumbnail.loading = 'lazy';
-        thumbnail.decoding = 'async';
-        thumbnail.addEventListener('error', function () {
-          var fallback = project.coverImage || (PROJECT_GALLERIES[project.id] && PROJECT_GALLERIES[project.id][0]);
-          if (fallback) thumbnail.src = fallback;
-          else thumbnail.hidden = true;
-        }, { once: true });
         var title = document.createElement('strong');
         title.textContent = project.title;
         var hint = document.createElement('small');
-        hint.textContent = 'Preview project · ' + project.year;
-        preview.appendChild(thumbnail);
+        hint.textContent = 'Preview project';
         preview.appendChild(title);
         preview.appendChild(hint);
         star.appendChild(glow);
@@ -559,7 +580,7 @@
     navigator.style.setProperty('--navigator-angle', '0deg');
     navigator.style.setProperty('--navigator-progress', '0%');
     navigator.querySelector('[data-navigator-index]').textContent = '--';
-    navigator.querySelector('[data-navigator-category]').textContent = 'PROJECT GUIDE';
+    navigator.querySelector('[data-navigator-category]').textContent = 'CONSTELLATION GUIDE';
     navigator.querySelector('[data-navigator-title]').textContent = 'Choose a project to begin';
   }
 
@@ -619,12 +640,7 @@
 
     var image = document.createElement('img');
     image.className = 'project-detail__image';
-    image.src = 'assets/images/projects/' + project.id + '/thumbnail.svg';
-    image.addEventListener('error', function () {
-      var fallback = project.coverImage || (PROJECT_GALLERIES[project.id] && PROJECT_GALLERIES[project.id][0]);
-      if (fallback) image.src = fallback;
-      else image.hidden = true;
-    }, { once: true });
+    image.src = project.coverImage || PROJECT_COVERS[project.id] || (PROJECT_GALLERIES[project.id] && PROJECT_GALLERIES[project.id][0]) || '';
     image.alt = project.title + ' project preview';
     image.loading = 'lazy';
 
