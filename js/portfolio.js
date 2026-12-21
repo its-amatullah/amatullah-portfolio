@@ -791,24 +791,20 @@
   }
 
   function setFilter(filterId) {
-    document.querySelectorAll('.filter-btn').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.dataset.filter === filterId);
+    document.querySelectorAll('.filter-btn').forEach(function (button) {
+      var active = button.dataset.filter === filterId;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
-    document.querySelectorAll('#project-grid .constellation').forEach(function (group) {
-      var match = filterId === 'all' || group.dataset.category === filterId;
-      group.hidden = !match;
-      group.querySelectorAll('.project-star').forEach(function (star) {
-        star.dataset.hidden = match ? 'false' : 'true';
-        star.setAttribute('aria-expanded', 'false');
-      });
+    var cards = document.querySelectorAll('#project-thumbnails .project-card');
+    var count = 0;
+    cards.forEach(function (card) {
+      var visible = filterId === 'all' || card.dataset.category === filterId;
+      card.hidden = !visible;
+      if (visible) count++;
     });
-    document.querySelectorAll('#project-grid .project-detail').forEach(function (panel) {
-      panel.classList.remove('is-visible');
-      panel.setAttribute('aria-hidden', 'true');
-      panel.inert = true;
-    });
-    resetProjectNavigator();
-    refreshLockerCount();
+    var label = document.querySelector('[data-project-count]');
+    if (label) label.textContent = count + (count === 1 ? ' project' : ' projects');
   }
 
   function openModal(projectId, triggerEl) {
@@ -1201,7 +1197,8 @@
     initScrollSpy();
     renderAbout();
     initScrollReveals();
-    initProjects();
+    renderFilterBar();
+    setFilter('all');
     setCopyrightYear();
   });
 
