@@ -1,393 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Amatullah Andamanwala — UI/UX Designer. Research-led digital experiences, product design and thoughtful interfaces." />
-  <meta name="author" content="Amatullah Andamanwala" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Amatullah Andamanwala — UI/UX Designer" />
-  <meta property="og:description" content="Designing beyond screens, creating meaningful experiences." />
-  <meta property="og:type" content="website" />
-  <!-- <meta property="og:image" content="assets/images/og-image.jpg" /> -->
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amatullah Andamanwala is a UI/UX designer exploring thoughtful digital products, visual craft and AI-assisted experiences.">
+  <meta name="theme-color" content="#F7F4FA">
   <title>Amatullah Andamanwala — UI/UX Designer</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
-  <!-- Styles (order matters) -->
-  <link rel="stylesheet" href="css/tokens.css?v=20261221-thumbnails" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css?v=20261221-thumbnails" />
-  <link rel="stylesheet" href="css/sections.css?v=20261221-thumbnails" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/project-thumbnails.css?v=20261221-personal" />
-
-  <!-- Hero keyframe (inline so it's ready before any JS runs) -->
-  <style>
-    @keyframes heroWordReveal {
-      from { transform: translateY(110%); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/studio.css?v=1">
+  <script defer src="js/studio.js?v=1"></script>
 </head>
-
-<body class="editorial-home">
-
-  <!-- -- Custom cursor ---------------------------------------- -->
-  <div class="cursor-dot"  aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
-
-  <!-- -- Navigation ------------------------------------------- -->
-  <nav id="main-nav" class="nav" role="navigation" aria-label="Main navigation">
-    <div class="container nav__inner">
-
-      <a href="#home" class="nav__logo" aria-label="Amatullah Andamanwala — home">
-        AA<span>.</span>
-      </a>
-
-      <ul class="nav__links" role="list">
-        <li><a href="#work"    class="nav__link" data-section="work">Work</a></li>
-        <li><a href="#about"   class="nav__link" data-section="about">About</a></li>
-        <li><a href="#process" class="nav__link" data-section="process">Process</a></li>
-        <li><a href="#contact" class="nav__link" data-section="contact">Contact</a></li>
-      </ul>
-
-      <a href="#contact" class="btn btn-ghost nav__cta" aria-label="Contact Amatullah">
-        Say Hello
-      </a>
-
-      <button
-        id="hamburger"
-        class="hamburger"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-      >
-        <span class="hamburger__bar"></span>
-        <span class="hamburger__bar"></span>
-        <span class="hamburger__bar"></span>
-      </button>
-
-    </div>
-  </nav>
-
-  <!-- -- Mobile overlay menu --------------------------------- -->
-  <div id="mobile-menu" class="mobile-menu" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
-    <ul class="mobile-menu__links" role="list">
-      <li><a href="#work"    class="mobile-menu__link">Work</a></li>
-      <li><a href="#about"   class="mobile-menu__link">About</a></li>
-      <li><a href="#process" class="mobile-menu__link">Process</a></li>
-      <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
-    </ul>
-    <a href="#contact" class="btn btn-primary">
-      Say Hello
-    </a>
+<body class="studio-site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="studio-header">
+  <div class="site-wrap studio-header__inner">
+    <a class="studio-brand" href="#home" aria-label="Amatullah Andamanwala, home"><span class="studio-brand__mark">A<span>.</span></span><span class="studio-brand__name">Amatullah<br>Andamanwala</span></a>
+    <nav class="studio-nav" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a>
+    </nav>
+    <a class="studio-contact-link" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+    <details class="studio-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a></nav></details>
   </div>
-
-  <main id="main-content">
-
-    <!-- ------------------------------------------------------
-         HERO
-    ------------------------------------------------------ -->
-    <section id="home" class="editorial-hero" aria-label="Introduction">
-      <div class="container editorial-hero__inner">
-        <div class="editorial-hero__copy">
-          <p class="editorial-kicker"><span aria-hidden="true"></span> UI/UX Designer · Pune, India</p>
-          <h1>Amatullah<br>Andamanwala<span class="editorial-period">.</span></h1>
-          <p class="editorial-hero__description">I turn research into clear, thoughtful digital experiences.</p>
-          <div class="editorial-hero__actions">
-            <a href="#work" class="editorial-button">Explore my work <span aria-hidden="true">↗</span></a>
-            <a href="cv/Amatullah_Andamanwala_CV_Latest.pdf" download class="editorial-link">Download résumé</a>
+</header>
+  <main id="main">
+    <section id="home" class="studio-hero">
+      <div class="site-wrap studio-hero__grid">
+        <div class="studio-hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> UI/UX Designer · Pune, India</p>
+          <h1>Bringing <em>clarity</em> to complex experiences.</h1>
+          <p class="studio-hero__intro">Hi, I’m Amatullah. I turn research and product thinking into thoughtful digital interfaces, with a curiosity for AI-assisted experiences.</p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
+            <a class="text-action" href="cv/Amatullah_Andamanwala_CV_Latest.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="editorial-hero__portrait">
-          <img src="assets/images/portrait.png" alt="Illustrated portrait of Amatullah Andamanwala" width="480" height="520" fetchpriority="high">
-          <figcaption><span>Amatullah A.</span><span>Portfolio</span></figcaption>
+        <figure class="hero-art" aria-label="Illustrated portrait of Amatullah">
+          <svg class="hero-art__drawing" viewBox="0 0 500 430" fill="none" aria-hidden="true">
+  <path d="M91 300C60 240 74 140 131 91C187 43 282 46 352 77C424 109 451 183 435 264C420 342 355 381 266 390C182 398 118 363 91 300Z" fill="#DCCEF0"/>
+  <path d="M105 286C73 218 102 129 162 92C229 50 331 69 389 121C449 175 449 268 397 324" stroke="#A83268" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M78 309C134 360 295 364 410 271C451 237 463 210 454 192" stroke="#A83268" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+  <path d="M96 81l5 15 15 5-15 5-5 15-5-15-15-5 15-5 5-15ZM407 58l3 10 10 3-10 3-3 10-3-10-10-3 10-3 3-10Z" fill="#F3B9CE" stroke="#A83268" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M48 208q11-18 20-4t18-5M402 350q14-16 24-3t17-3" stroke="#A83268" stroke-width="2" stroke-linecap="round"/>
+</svg>
+          <img class="hero-art__portrait" src="assets/images/portrait.png" alt="" width="480" height="520" fetchpriority="high">
+          <figcaption class="hero-art__caption"><span class="hero-art__caption-dot"></span> Amatullah Andamanwala</figcaption>
         </figure>
       </div>
     </section>
-
-    <!-- ------------------------------------------------------
-         WORK
-    ------------------------------------------------------ -->
-    <section id="work" class="section work" aria-label="Selected work">
-      <span class="section-number" aria-hidden="true">01</span>
-      <div class="container">
-
-        <header class="section-header">
-          <p class="section-label reveal">Selected Work</p>
-          <h2 class="section-title reveal">Selected projects.</h2>
+    <section id="work" class="studio-section work-section">
+      <div class="site-wrap">
+        <header class="section-heading">
+          <div><p class="eyebrow">01 / Selected work</p><h2>Projects in focus<span class="cherry-dot">.</span></h2></div>
+          <p class="section-heading__description">A collection of product design, academic work and creative explorations.</p>
         </header>
-
-        <p class="work__intro reveal">A collection of product design, academic work, and creative explorations.</p>
-
-        <!-- Filter bar — rendered by JS, static fallback buttons below -->
-        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All Work</button>
-          <button class="filter-btn" data-filter="professional" aria-pressed="false">Professional</button>
-          <button class="filter-btn" data-filter="academic" aria-pressed="false">Academic</button>
-          <button class="filter-btn" data-filter="creative" aria-pressed="false">Creative</button>
+        <div class="work-toolbar">
+          <div class="project-filters" role="group" aria-label="Filter projects" data-filter-controls>
+            <button type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button type="button" data-filter="professional" aria-pressed="false">Professional</button>
+            <button type="button" data-filter="academic" aria-pressed="false">Academic</button>
+            <button type="button" data-filter="creative" aria-pressed="false">Creative</button>
+          </div>
+          <p class="project-count" aria-live="polite" data-project-count>10 projects</p>
         </div>
-
-        <p class="gallery-count" data-project-count aria-live="polite">10 projects</p>
-        <div id="project-thumbnails" class="project-grid" aria-label="Project gallery">
-          <a href="projects/app-dashboard.html" class="project-card" aria-label="View case study: App Activity Dashboard" data-category="professional" data-id="app-dashboard">
-            <div class="project-card__cover">
-              <img src="assets/images/projects/app-dashboard/thumbnail.svg" alt="App Activity Dashboard — SaaS monitoring UI" class="project-card__img" loading="eager" width="800" height="450">
-              <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-            </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">App Activity Dashboard</h3><p class="project-card__desc">SaaS dashboard — monitoring activity &amp; engagement across schools</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/shop-rebuild.html" class="project-card" aria-label="View case study: Shop Rebuild" data-category="professional" data-id="shop-rebuild">
-            <div class="project-card__cover">
-              <img src="assets/images/projects/shop-rebuild/thumbnail.svg" alt="Shop Rebuild — before and after payment flow redesign" class="project-card__img" loading="eager" width="800" height="450">
-              <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-            </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Shop Rebuild</h3><p class="project-card__desc">Payment module redesign — from complex form to structured flow</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/student-profile.html" class="project-card" aria-label="View case study: Student Profile" data-category="professional" data-id="student-profile">
-            <div class="project-card__cover">
-              <img src="assets/images/projects/student-profile/thumbnail.svg" alt="Student Profile — master detail form design" class="project-card__img" loading="lazy" width="800" height="450">
-              <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-            </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Student Profile</h3><p class="project-card__desc">Master-detail form design — student records &amp; contact management</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/design-gallery.html" class="project-card" aria-label="View Design Gallery — live site" data-category="professional" data-id="design-gallery">
-            <div class="project-card__cover">
-              <img src="assets/images/projects/design-gallery/thumbnail.svg" alt="Design Gallery — prototype publishing system" class="project-card__img" loading="lazy" width="800" height="450">
-              <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-            </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Design Gallery</h3><p class="project-card__desc">Design ops — a system for publishing &amp; managing live HTML prototypes</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/i-make.html" class="project-card" aria-label="View case study: I-Make" data-category="academic" data-id="i-make">
-            <div class="project-card__cover"><img src="assets/images/projects/i-make/thumbnail.svg" alt="I-Make Kids Learning App" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">I-Make</h3><p class="project-card__desc">Kids game app — shapes &amp; colours for mobile and tablet</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/evolve.html" class="project-card" aria-label="View case study: Evolve" data-category="academic" data-id="evolve">
-            <div class="project-card__cover"><img src="assets/images/projects/evolve/thumbnail.svg" alt="Evolve Gym App" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Evolve</h3><p class="project-card__desc">Gym interactive display — mobile &amp; kiosk experience</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/swargate.html" class="project-card" aria-label="View case study: Swargate Kiosk" data-category="academic" data-id="swargate">
-            <div class="project-card__cover"><img src="assets/images/projects/swargate/thumbnail.svg" alt="Swargate Bus Stand Kiosk" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Swargate Kiosk</h3><p class="project-card__desc">Bus stand ticketing kiosk — end-to-end booking flow</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/flo.html" class="project-card" aria-label="View case study: Flo Gamification" data-category="academic" data-id="flo">
-            <div class="project-card__cover"><img src="assets/images/projects/flo/thumbnail.svg" alt="Flo App Gamification" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Flo — Gamification</h3><p class="project-card__desc">App gamification concept for a wellness platform</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/p-town.html" class="project-card" aria-label="View case study: P-Town" data-category="creative" data-id="p-town">
-            <div class="project-card__cover"><img src="assets/images/projects/p-town/thumbnail.svg" alt="P-Town Board Game Design" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--creative">Creative</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">P-Town</h3><p class="project-card__desc">Board game design — The Game of Pune</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
-
-          <a href="projects/funella.html" class="project-card" aria-label="View case study: Funella" data-category="creative" data-id="funella">
-            <div class="project-card__cover"><img src="assets/images/projects/funella/thumbnail.svg" alt="Funella Service Design" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--creative">Creative</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Funella</h3><p class="project-card__desc">Amusement park service design &amp; visual identity</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
-          </a>
+        <div class="studio-grid" data-project-grid>
+          <a class="studio-card studio-card--featured" href="projects/app-dashboard.html" data-category="professional">
+  <div class="studio-card__visual studio-card__visual--0"><img src="assets/images/projects/app-dashboard/thumbnail.svg" alt="" width="800" height="450" loading="eager" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Professional</span><span>01</span></div>
+  <h3>App Activity Dashboard</h3><p>SaaS dashboard — monitoring activity &amp; engagement across schools</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card studio-card--featured" href="projects/shop-rebuild.html" data-category="professional">
+  <div class="studio-card__visual studio-card__visual--1"><img src="assets/images/projects/shop-rebuild/thumbnail.svg" alt="" width="800" height="450" loading="eager" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Professional</span><span>02</span></div>
+  <h3>Shop Rebuild</h3><p>Payment module redesign — from complex form to structured flow</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/student-profile.html" data-category="professional">
+  <div class="studio-card__visual studio-card__visual--2"><img src="assets/images/projects/student-profile/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Professional</span><span>03</span></div>
+  <h3>Student Profile</h3><p>Master-detail form design — student records &amp; contact management</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/design-gallery.html" data-category="professional">
+  <div class="studio-card__visual studio-card__visual--3"><img src="assets/images/projects/design-gallery/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Professional</span><span>04</span></div>
+  <h3>Design Gallery</h3><p>Design ops — a system for publishing &amp; managing live HTML prototypes</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/i-make.html" data-category="academic">
+  <div class="studio-card__visual studio-card__visual--4"><img src="assets/images/projects/i-make/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Academic</span><span>05</span></div>
+  <h3>I-Make</h3><p>Kids game app — shapes &amp; colours for mobile and tablet</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/evolve.html" data-category="academic">
+  <div class="studio-card__visual studio-card__visual--0"><img src="assets/images/projects/evolve/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Academic</span><span>06</span></div>
+  <h3>Evolve</h3><p>Gym interactive display — mobile &amp; kiosk experience</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/swargate.html" data-category="academic">
+  <div class="studio-card__visual studio-card__visual--1"><img src="assets/images/projects/swargate/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Academic</span><span>07</span></div>
+  <h3>Swargate Kiosk</h3><p>Bus stand ticketing kiosk — end-to-end booking flow</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/flo.html" data-category="academic">
+  <div class="studio-card__visual studio-card__visual--2"><img src="assets/images/projects/flo/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Academic</span><span>08</span></div>
+  <h3>Flo — Gamification</h3><p>App gamification concept for a wellness platform</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/p-town.html" data-category="creative">
+  <div class="studio-card__visual studio-card__visual--3"><img src="assets/images/projects/p-town/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Creative</span><span>09</span></div>
+  <h3>P-Town</h3><p>Board game design — The Game of Pune</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="studio-card" href="projects/funella.html" data-category="creative">
+  <div class="studio-card__visual studio-card__visual--4"><img src="assets/images/projects/funella/thumbnail.svg" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+  <div class="studio-card__body"><div class="studio-card__meta"><span>Creative</span><span>10</span></div>
+  <h3>Funella</h3><p>Amusement park service design &amp; visual identity</p><span class="studio-card__action">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
         </div>
-
       </div>
     </section>
-
-    <!-- ------------------------------------------------------
-         ABOUT
-    ------------------------------------------------------ -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-label reveal">About</p>
-          <h2 class="section-title reveal" id="about-title">A little about me.</h2>
+    <section id="about" class="studio-section about-section">
+      <div class="site-wrap">
+        <header class="section-heading">
+          <div><p class="eyebrow">02 / About</p><h2>A little about me<span class="cherry-dot">.</span></h2></div>
         </header>
-
-        <div class="about-story">
-          <figure class="about-story__portrait">
-            <img src="assets/images/portrait.png" alt="Illustrated portrait of Amatullah Andamanwala" width="480" height="520" loading="lazy">
-            <figcaption>Amatullah · Pune, India</figcaption>
-          </figure>
-          <div class="about-story__intro">
-            <h3>Hi, I’m Amatullah!</h3>
-            <p>I’m a UI/UX designer who loves connecting the dots between people, visuals, and technology. My artistic background makes me especially curious about how an idea can feel as good as it works.</p>
-            <p>I enjoy exploring a problem from different angles, sketching possibilities, and turning complex ideas into experiences that feel clear and approachable.</p>
+        <div class="about-grid">
+          <div class="about-panel about-panel--intro">
+            <p class="panel-label">Hello, I’m Amatullah</p>
+            <h3>Curious by nature, thoughtful by design.</h3>
+            <p>I’m a UI/UX designer who enjoys connecting people, visuals and technology. My artistic background shapes how I sketch ideas, explore possibilities and make complex experiences feel approachable.</p>
+          </div>
+          <div class="about-panel">
+            <p class="panel-label">What I enjoy solving</p>
+            <p>I’m drawn to the tricky parts of a user journey. I like finding moments of friction, asking why they happen and exploring simpler ways forward.</p>
+          </div>
+          <div class="about-panel">
+            <p class="panel-label">What I bring to a team</p>
+            <p>I bring curiosity, a visual perspective and a collaborative mindset. I enjoy sharing early ideas, listening to feedback and refining details together.</p>
+          </div>
+          <div class="about-panel about-panel--interests">
+            <p class="panel-label">Beyond the screen</p>
+            <p>Art, board games, adventures and music offer different ways to play and find a fresh perspective.</p>
+            <ul class="interest-list"><li>Art</li><li>Board games</li><li>Adventures</li><li>Music</li></ul>
           </div>
         </div>
-
-        <div class="about-story__notes">
-          <section class="about-note">
-            <span class="about-note__number" aria-hidden="true">01</span>
-            <h3>What I enjoy solving</h3>
-            <p>I’m drawn to the tricky parts of a user journey. I like finding the moments of friction, asking why they happen, and exploring simpler ways forward.</p>
-          </section>
-          <section class="about-note">
-            <span class="about-note__number" aria-hidden="true">02</span>
-            <h3>What I bring to a team</h3>
-            <p>I bring curiosity, a visual perspective, and a collaborative mindset. I enjoy sharing early ideas, listening to feedback, and refining the details together.</p>
-          </section>
-        </div>
-
-        <section class="about-beyond" aria-labelledby="beyond-title">
-          <p class="about-beyond__eyebrow">A few of my favourite things</p>
-          <h3 id="beyond-title">Beyond the screen</h3>
-          <p class="about-beyond__copy">Away from the screen, I’m drawn to art, board games, adventures, and music. Each offers a different way to play, notice patterns, or find a fresh perspective.</p>
-          <div class="about-interests">
-            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 26C4 15 13 6 25 7s19 8 17 16c-2 6-8 5-12 4-4-1-7 2-5 6 2 4-2 7-7 5C12 36 9 32 7 26Z"/><circle cx="17" cy="17" r="2"/><circle cx="25" cy="13" r="2"/><circle cx="34" cy="17" r="2"/><circle cx="14" cy="26" r="2"/></svg><span>Art</span></div>
-            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="9" width="31" height="31" rx="5" transform="rotate(-8 23 24)"/><circle cx="17" cy="18" r="1.7"/><circle cx="30" cy="29" r="1.7"/><circle cx="24" cy="23" r="1.7"/></svg><span>Board games</span></div>
-            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 36l14-21 9 13 7-10 13 18zM14 21l4 4 4-4"/><circle cx="35" cy="10" r="4"/></svg><span>Adventures</span></div>
-            <div class="about-interest"><svg viewBox="0 0 50 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 32V12l19-5v22M19 17l19-5"/><ellipse cx="14" cy="33" rx="5" ry="3" transform="rotate(-20 14 33)"/><ellipse cx="33" cy="30" rx="5" ry="3" transform="rotate(-20 33 30)"/></svg><span>Music</span></div>
-          </div>
-        </section>
       </div>
     </section>
-
-    <!-- ------------------------------------------------------
-         PROCESS
-    ------------------------------------------------------ -->
-    <section id="process" class="section" aria-label="Design process">
-      <span class="section-number" aria-hidden="true">03</span>
-      <div class="container">
-
-        <header class="section-header process__header">
-          <div class="process__heading">
-            <p class="section-label reveal">How I Work</p>
-            <h2 class="section-title reveal">A process built around people.</h2>
-          </div>
-          <p class="process__intro reveal">From early research to final refinements, every step stays grounded in people’s needs.</p>
+    <section id="process" class="studio-section process-section">
+      <div class="site-wrap">
+        <header class="section-heading">
+          <div><p class="eyebrow">03 / Process</p><h2>How I work<span class="cherry-dot">.</span></h2></div>
+          <p class="section-heading__description">From early research to final refinements, I keep people’s needs in view.</p>
         </header>
-
-        <div id="process-steps" class="process__steps">
-          <article class="process-step reveal">
-            <span class="process-step__number">01</span>
-            <div>
-              <h3 class="process-step__title">Discover</h3>
-              <p class="process-step__desc">I learn about people, context and constraints through research, interviews and observation.</p>
-            </div>
-          </article>
-          <article class="process-step reveal">
-            <span class="process-step__number">02</span>
-            <div>
-              <h3 class="process-step__title">Define</h3>
-              <p class="process-step__desc">I turn what I learn into clear problem statements, priorities and a focused direction.</p>
-            </div>
-          </article>
-          <article class="process-step reveal">
-            <span class="process-step__number">03</span>
-            <div>
-              <h3 class="process-step__title">Design</h3>
-              <p class="process-step__desc">I explore ideas, shape user flows and create polished interfaces and interactive prototypes.</p>
-            </div>
-          </article>
-          <article class="process-step reveal">
-            <span class="process-step__number">04</span>
-            <div>
-              <h3 class="process-step__title">Test &amp; Refine</h3>
-              <p class="process-step__desc">I test concepts with users, use feedback to improve the experience and refine it for delivery.</p>
-            </div>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="contact" class="section contact" aria-label="Contact Amatullah">
-      <span class="section-number" aria-hidden="true">04</span>
-      <div class="container contact__inner">
-        <p class="section-label">Say hello</p>
-        <h2 class="contact__title">Have a good<br><span>problem to solve?</span></h2>
-        <p class="contact__copy">I’d love to hear about the people, ideas and products you’re working on.</p>
-        <div class="contact__actions">
-          <a class="contact__cta contact__cta--primary" href="mailto:amatullah1605@gmail.com">amatullah1605@gmail.com <span aria-hidden="true">-></span></a>
-          <a class="contact__cta" href="https://www.linkedin.com/in/amatullah-andamanwala-58b680268" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">-></span></a>
-          <a class="contact__cta" href="cv/Amatullah_Andamanwala_CV_Latest.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+        <div class="process-grid">
+          <article><span>01</span><h3>Discover</h3><p>Learn about people, context and constraints through research and observation.</p></article>
+          <article><span>02</span><h3>Define</h3><p>Turn insights into clear problems, priorities and a focused direction.</p></article>
+          <article><span>03</span><h3>Design</h3><p>Explore ideas, shape flows and create polished interfaces and prototypes.</p></article>
+          <article><span>04</span><h3>Refine</h3><p>Use feedback to improve the experience and prepare it for delivery.</p></article>
         </div>
       </div>
     </section>
-
+    <section id="contact" class="contact-section">
+      <div class="site-wrap">
+        <div class="contact-panel">
+          <div><p class="eyebrow">04 / Contact</p><h2>Let’s make something thoughtful.</h2><p>Have a product or design challenge in mind? I’d love to hear about it.</p></div>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:amatullah1605@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/amatullah-andamanwala-58b680268" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <!-- -- Footer ------------------------------------------------ -->
-  <footer class="footer" role="contentinfo">
-    <div class="container footer__inner">
-      <span class="footer__brand">Amatullah Andamanwala</span>
-      <p class="footer__meta">
-        Designed &amp; built by Amatullah — &copy; <span class="js-year"></span>
-      </p>
-      <nav class="footer__social" aria-label="Social media links">
-        <a href="mailto:amatullah1605@gmail.com" class="footer__social-link" aria-label="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/amatullah-andamanwala-58b680268" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- -- Case Study Modal -------------------------------------- -->
-  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true"></div>
-  <div id="modal" class="modal" aria-hidden="true">
-    <div id="modal-panel" class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-
-      <button id="modal-close" class="modal__close" aria-label="Close case study">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-
-      <div id="modal-cover" class="modal__cover" aria-hidden="true"></div>
-      <div id="modal-gallery" class="modal__gallery" aria-label="Project images"></div>
-
-      <div class="modal__body">
-        <div class="modal__meta">
-          <span id="modal-category" class="tag"></span>
-          <span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);" id="modal-year"></span>
-          <span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);" id="modal-role"></span>
-        </div>
-
-        <h2 id="modal-title" class="modal__title"></h2>
-
-        <p style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);letter-spacing:0.08em;margin-bottom:var(--space-2);">Tools used</p>
-        <p id="modal-tools" style="font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:var(--space-6);"></p>
-
-        <div class="modal__actions">
-          <a id="modal-case-link" class="btn btn-primary" target="_blank" rel="noopener">Read full case study -></a>
-          <div id="modal-live-links" class="modal__live-links" aria-label="Project links"></div>
-        </div>
-
-        <p class="modal__section-heading">The Problem</p>
-        <p id="modal-problem" class="modal__text"></p>
-
-        <p class="modal__section-heading">Process</p>
-        <p id="modal-process" class="modal__text"></p>
-
-        <p class="modal__section-heading">Outcome</p>
-        <p id="modal-outcome" class="modal__text"></p>
-
-        <!-- Professional project note -->
-        <div id="modal-note" style="display:none;align-items:center;gap:var(--space-3);margin-top:var(--space-8);padding:var(--space-4) var(--space-5);background:var(--color-surface-raise);border-radius:var(--radius-md);border:1px solid var(--color-border);">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--color-text-muted)" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <p style="font-size:var(--text-xs);color:var(--color-text-muted);max-width:100%;font-family:var(--font-mono);letter-spacing:0.04em;"></p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- -- Scripts ----------------------------------------------- -->
-  <script defer src="js/portfolio.js?v=20261221-personal"></script>
-
-
+  <footer class="studio-footer"><div class="site-wrap studio-footer__inner"><span>© <span data-year>2026</span> Amatullah Andamanwala</span><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>
-
-
