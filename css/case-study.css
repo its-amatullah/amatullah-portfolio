@@ -361,7 +361,7 @@
 .case-study-page .cs-hero {
   padding-top:clamp(2rem,5vw,4rem);
   padding-bottom:clamp(2rem,5vw,4rem);
-  background:linear-gradient(125deg,#EFF6FC,#DCECF9);
+  background:linear-gradient(125deg,#FBF3E5,#F6DDCC);
 }
 .case-study-page .cs-hero__title {
   font:400 clamp(3rem,7vw,6.5rem)/1 var(--font-serif);
@@ -369,8 +369,8 @@
 }
 .case-study-page .cs-hero__tagline { font-style:normal; font-family:var(--font-body); }
 .case-study-page .cs-cover {
-  background:#FFFFFF;
-  border-color:#C9DCEB;
+  background:#FFFCF5;
+  border-color:#DDCDBB;
   border-radius:12px;
   margin-block:clamp(1.5rem,4vw,3rem);
 }
@@ -379,7 +379,7 @@
   font:400 clamp(1.8rem,3.5vw,3rem)/1.15 var(--font-serif);
   letter-spacing:-.04em;
 }
-.case-study-page .cs-next { background:#DFEDFA; }
+.case-study-page .cs-next { background:#EEE3F6; }
 .case-study-page .cs-note,
 .case-study-page .cs-image-item,
-.case-study-page .cs-image-full { background:#FFFFFF; }
+.case-study-page .cs-image-full { background:#FFFCF5; }
