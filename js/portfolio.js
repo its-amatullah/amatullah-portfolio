@@ -319,12 +319,13 @@
      SCROLL REVEALS
   ────────────────────────────────────────────────────────── */
   function initScrollReveals() {
-    if (!('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       document.querySelectorAll('.reveal').forEach(function (el) {
         el.classList.add('is-visible');
       });
       return;
     }
+    document.documentElement.classList.add('editorial-ready');
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -433,11 +434,6 @@
     gallery.setAttribute('aria-label', 'Project thumbnails');
     gallery.querySelectorAll('.project-card').forEach(function (card) {
       card.classList.remove('reveal');
-      var open = function () { window.location.href = 'projects/' + card.dataset.id + '.html'; };
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-      });
     });
     document.querySelectorAll('.filter-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1203,13 +1199,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     initNav();
     initScrollSpy();
-    initSpotlight();
-    initHeroAnimation();
     renderAbout();
     initScrollReveals();
-    initRoamingMascot();
     initProjects();
-    initCursor();
     setCopyrightYear();
   });
 
