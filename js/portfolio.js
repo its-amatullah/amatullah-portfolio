@@ -492,10 +492,24 @@
         glow.setAttribute('aria-hidden', 'true');
         var preview = document.createElement('span');
         preview.className = 'project-star__label';
+        var thumbnail = document.createElement('img');
+        thumbnail.className = 'project-star__thumbnail';
+        thumbnail.src = 'assets/images/projects/' + project.id + '/thumbnail.svg';
+        thumbnail.alt = '';
+        thumbnail.width = 800;
+        thumbnail.height = 450;
+        thumbnail.loading = 'lazy';
+        thumbnail.decoding = 'async';
+        thumbnail.addEventListener('error', function () {
+          var fallback = project.coverImage || (PROJECT_GALLERIES[project.id] && PROJECT_GALLERIES[project.id][0]);
+          if (fallback) thumbnail.src = fallback;
+          else thumbnail.hidden = true;
+        }, { once: true });
         var title = document.createElement('strong');
         title.textContent = project.title;
         var hint = document.createElement('small');
-        hint.textContent = 'Preview project';
+        hint.textContent = 'Preview project · ' + project.year;
+        preview.appendChild(thumbnail);
         preview.appendChild(title);
         preview.appendChild(hint);
         star.appendChild(glow);
@@ -605,7 +619,12 @@
 
     var image = document.createElement('img');
     image.className = 'project-detail__image';
-    image.src = project.coverImage || PROJECT_COVERS[project.id] || (PROJECT_GALLERIES[project.id] && PROJECT_GALLERIES[project.id][0]) || '';
+    image.src = 'assets/images/projects/' + project.id + '/thumbnail.svg';
+    image.addEventListener('error', function () {
+      var fallback = project.coverImage || (PROJECT_GALLERIES[project.id] && PROJECT_GALLERIES[project.id][0]);
+      if (fallback) image.src = fallback;
+      else image.hidden = true;
+    }, { once: true });
     image.alt = project.title + ' project preview';
     image.loading = 'lazy';
 
