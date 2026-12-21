@@ -1195,7 +1195,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     initNav();
     initScrollSpy();
-    renderAbout();
     initScrollReveals();
     renderFilterBar();
     setFilter('all');
