@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/components.css?v=20261221-thumbnails" />
   <link rel="stylesheet" href="css/sections.css?v=20261221-thumbnails" />
   <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/project-thumbnails.css?v=20261221-editorial" />
+  <link rel="stylesheet" href="css/project-thumbnails.css?v=20261221-sky" />
 
   <!-- Hero keyframe (inline so it's ready before any JS runs) -->
   <style>
@@ -129,113 +129,77 @@
 
         <!-- Filter bar — rendered by JS, static fallback buttons below -->
         <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn is-active" data-filter="all">All Work</button>
-          <button class="filter-btn" data-filter="professional">Professional</button>
-          <button class="filter-btn" data-filter="academic">Academic</button>
-          <button class="filter-btn" data-filter="creative">Creative</button>
+          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All Work</button>
+          <button class="filter-btn" data-filter="professional" aria-pressed="false">Professional</button>
+          <button class="filter-btn" data-filter="academic" aria-pressed="false">Academic</button>
+          <button class="filter-btn" data-filter="creative" aria-pressed="false">Creative</button>
         </div>
 
-        <div class="constellation-stage">
-          <div class="constellation-stage__header">
-            <div>
-          <p class="showcase-heading__label">Interactive Project Index</p>
-          <h3>Explore the projects.</h3>
-            </div>
-            <span class="showcase-heading__note" data-project-count>10 projects</span>
-          </div>
-          <p class="constellation-stage__hint">Select a thumbnail to open its case study, or explore the project map below.</p>
-          <div class="project-navigator" id="project-navigator" aria-label="Project navigator">
-            <div class="project-navigator__orbit" aria-hidden="true">
-              <span class="project-navigator__marker"></span>
-              <span class="project-navigator__index" data-navigator-index>--</span>
-            </div>
-            <div class="project-navigator__readout" aria-live="polite" aria-atomic="true">
-              <span class="project-navigator__category" data-navigator-category>CONSTELLATION GUIDE</span>
-              <strong class="project-navigator__title" data-navigator-title>Choose a project to begin</strong>
-              <span class="project-navigator__track" aria-hidden="true"><span data-navigator-progress></span></span>
-            </div>
-            <div class="project-navigator__controls">
-              <button type="button" data-navigator-step="-1" aria-label="Open previous project">Prev</button>
-              <button type="button" data-navigator-step="1" aria-label="Open next project">Next</button>
-            </div>
-          </div>
-          <div id="project-grid" class="project-constellations" role="list" aria-label="Interactive project index">
-
-          <!-- App Activity Dashboard -->
-          <a href="projects/app-dashboard.html" class="project-card reveal" aria-label="View case study: App Activity Dashboard" data-category="professional" data-id="app-dashboard">
+        <p class="gallery-count" data-project-count aria-live="polite">10 projects</p>
+        <div id="project-thumbnails" class="project-grid" aria-label="Project gallery">
+          <a href="projects/app-dashboard.html" class="project-card" aria-label="View case study: App Activity Dashboard" data-category="professional" data-id="app-dashboard">
             <div class="project-card__cover">
-              <img src="assets/images/projects/app-dashboard/thumbnail.svg" alt="App Activity Dashboard — SaaS monitoring UI" class="project-card__img" loading="lazy" width="800" height="450">
+              <img src="assets/images/projects/app-dashboard/thumbnail.svg" alt="App Activity Dashboard — SaaS monitoring UI" class="project-card__img" loading="eager" width="800" height="450">
               <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
             </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">App Activity Dashboard</h3><p class="project-card__desc">SaaS dashboard — monitoring activity &amp; engagement across schools</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">App Activity Dashboard</h3><p class="project-card__desc">SaaS dashboard — monitoring activity &amp; engagement across schools</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- Shop Rebuild -->
-          <a href="projects/shop-rebuild.html" class="project-card reveal" aria-label="View case study: Shop Rebuild" data-category="professional" data-id="shop-rebuild">
+          <a href="projects/shop-rebuild.html" class="project-card" aria-label="View case study: Shop Rebuild" data-category="professional" data-id="shop-rebuild">
             <div class="project-card__cover">
-              <img src="assets/images/projects/shop-rebuild/thumbnail.svg" alt="Shop Rebuild — before and after payment flow redesign" class="project-card__img" loading="lazy" width="800" height="450">
+              <img src="assets/images/projects/shop-rebuild/thumbnail.svg" alt="Shop Rebuild — before and after payment flow redesign" class="project-card__img" loading="eager" width="800" height="450">
               <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
             </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Shop Rebuild</h3><p class="project-card__desc">Payment module redesign — from complex form to structured flow</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Shop Rebuild</h3><p class="project-card__desc">Payment module redesign — from complex form to structured flow</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- Student Profile -->
-          <a href="projects/student-profile.html" class="project-card reveal" aria-label="View case study: Student Profile" data-category="professional" data-id="student-profile">
+          <a href="projects/student-profile.html" class="project-card" aria-label="View case study: Student Profile" data-category="professional" data-id="student-profile">
             <div class="project-card__cover">
               <img src="assets/images/projects/student-profile/thumbnail.svg" alt="Student Profile — master detail form design" class="project-card__img" loading="lazy" width="800" height="450">
               <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
             </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Student Profile</h3><p class="project-card__desc">Master-detail form design — student records &amp; contact management</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Student Profile</h3><p class="project-card__desc">Master-detail form design — student records &amp; contact management</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- Design Gallery -->
-          <a href="projects/design-gallery.html" class="project-card reveal" aria-label="View Design Gallery — live site" data-category="professional" data-id="design-gallery">
+          <a href="projects/design-gallery.html" class="project-card" aria-label="View Design Gallery — live site" data-category="professional" data-id="design-gallery">
             <div class="project-card__cover">
               <img src="assets/images/projects/design-gallery/thumbnail.svg" alt="Design Gallery — prototype publishing system" class="project-card__img" loading="lazy" width="800" height="450">
               <div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
             </div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Design Gallery</h3><p class="project-card__desc">Design ops — a system for publishing &amp; managing live HTML prototypes</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--professional">Professional</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2026</span></div><h3 class="project-card__title">Design Gallery</h3><p class="project-card__desc">Design ops — a system for publishing &amp; managing live HTML prototypes</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- I-Make -->
-          <a href="projects/i-make.html" class="project-card reveal" aria-label="View case study: I-Make" data-category="academic" data-id="i-make">
+          <a href="projects/i-make.html" class="project-card" aria-label="View case study: I-Make" data-category="academic" data-id="i-make">
             <div class="project-card__cover"><img src="assets/images/projects/i-make/thumbnail.svg" alt="I-Make Kids Learning App" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">I-Make</h3><p class="project-card__desc">Kids game app — shapes &amp; colours for mobile and tablet</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">I-Make</h3><p class="project-card__desc">Kids game app — shapes &amp; colours for mobile and tablet</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- Evolve -->
-          <a href="projects/evolve.html" class="project-card reveal" aria-label="View case study: Evolve" data-category="academic" data-id="evolve">
+          <a href="projects/evolve.html" class="project-card" aria-label="View case study: Evolve" data-category="academic" data-id="evolve">
             <div class="project-card__cover"><img src="assets/images/projects/evolve/thumbnail.svg" alt="Evolve Gym App" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Evolve</h3><p class="project-card__desc">Gym interactive display — mobile &amp; kiosk experience</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Evolve</h3><p class="project-card__desc">Gym interactive display — mobile &amp; kiosk experience</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- Swargate -->
-          <a href="projects/swargate.html" class="project-card reveal" aria-label="View case study: Swargate Kiosk" data-category="academic" data-id="swargate">
+          <a href="projects/swargate.html" class="project-card" aria-label="View case study: Swargate Kiosk" data-category="academic" data-id="swargate">
             <div class="project-card__cover"><img src="assets/images/projects/swargate/thumbnail.svg" alt="Swargate Bus Stand Kiosk" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Swargate Kiosk</h3><p class="project-card__desc">Bus stand ticketing kiosk — end-to-end booking flow</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Swargate Kiosk</h3><p class="project-card__desc">Bus stand ticketing kiosk — end-to-end booking flow</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- Flo -->
-          <a href="projects/flo.html" class="project-card reveal" aria-label="View case study: Flo Gamification" data-category="academic" data-id="flo">
+          <a href="projects/flo.html" class="project-card" aria-label="View case study: Flo Gamification" data-category="academic" data-id="flo">
             <div class="project-card__cover"><img src="assets/images/projects/flo/thumbnail.svg" alt="Flo App Gamification" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Flo — Gamification</h3><p class="project-card__desc">App gamification concept for a wellness platform</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--academic">Academic</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Flo — Gamification</h3><p class="project-card__desc">App gamification concept for a wellness platform</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- P-Town -->
-          <a href="projects/p-town.html" class="project-card reveal" aria-label="View case study: P-Town" data-category="creative" data-id="p-town">
+          <a href="projects/p-town.html" class="project-card" aria-label="View case study: P-Town" data-category="creative" data-id="p-town">
             <div class="project-card__cover"><img src="assets/images/projects/p-town/thumbnail.svg" alt="P-Town Board Game Design" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--creative">Creative</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">P-Town</h3><p class="project-card__desc">Board game design — The Game of Pune</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--creative">Creative</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">P-Town</h3><p class="project-card__desc">Board game design — The Game of Pune</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
 
-          <!-- Funella -->
-          <a href="projects/funella.html" class="project-card reveal" aria-label="View case study: Funella" data-category="creative" data-id="funella">
+          <a href="projects/funella.html" class="project-card" aria-label="View case study: Funella" data-category="creative" data-id="funella">
             <div class="project-card__cover"><img src="assets/images/projects/funella/thumbnail.svg" alt="Funella Service Design" class="project-card__img" loading="lazy" width="800" height="450"><div class="project-card__overlay" aria-hidden="true"><span class="project-card__cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></div>
-            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--creative">Creative</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Funella</h3><p class="project-card__desc">Amusement park service design &amp; visual identity</p></div>
+            <div class="project-card__body"><div class="project-card__meta"><span class="tag tag--creative">Creative</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);">2024</span></div><h3 class="project-card__title">Funella</h3><p class="project-card__desc">Amusement park service design &amp; visual identity</p><span class="project-card__read" aria-hidden="true">View case study ↗</span></div>
           </a>
-
         </div>
 
-        </div>
       </div>
     </section>
 
@@ -503,7 +467,7 @@
   </div>
 
   <!-- -- Scripts ----------------------------------------------- -->
-  <script defer src="js/portfolio.js?v=20261221-editorial"></script>
+  <script defer src="js/portfolio.js?v=20261221-sky"></script>
 
 
 </body>
