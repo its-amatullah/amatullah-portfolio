@@ -559,7 +559,7 @@
     navigator.style.setProperty('--navigator-angle', '0deg');
     navigator.style.setProperty('--navigator-progress', '0%');
     navigator.querySelector('[data-navigator-index]').textContent = '--';
-    navigator.querySelector('[data-navigator-category]').textContent = 'CONSTELLATION GUIDE';
+    navigator.querySelector('[data-navigator-category]').textContent = 'PROJECT GUIDE';
     navigator.querySelector('[data-navigator-title]').textContent = 'Choose a project to begin';
   }
 
