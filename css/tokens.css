@@ -7,22 +7,22 @@
 :root {
 
   /* ── Colours ─────────────────────────────────────────────── */
-  --color-bg: #EFF6FC;
-  --color-surface: #FFFFFF;
-  --color-surface-raise: #DFEDFA;
-  --color-border: #C9DCEB;
+  --color-bg: #FBF3E5;
+  --color-surface: #FFFCF5;
+  --color-surface-raise: #EEE3F6;
+  --color-border: #DDCDBB;
 
-  --color-accent: #225F91;
-  --color-accent-border: rgba(34,95,145,.4);
-  --color-accent-dim: rgba(34,95,145,.12);
-  --color-accent-soft: #46647E;
-  --color-accent-soft-dim: rgba(70,100,126,.12);
+  --color-accent: #754B88;
+  --color-accent-border: rgba(117,75,136,.4);
+  --color-accent-dim: rgba(117,75,136,.12);
+  --color-accent-soft: #71566F;
+  --color-accent-soft-dim: rgba(113,86,111,.12);
   --color-accent-lime: var(--color-accent);
 
-  --color-text-primary: #20354A;
-  --color-text-secondary: #40566B;
-  --color-text-muted: #526A80;
-  --color-white: #FFFFFF;
+  --color-text-primary: #30243A;
+  --color-text-secondary: #554457;
+  --color-text-muted: #68596A;
+  --color-white: #FFFCF5;
   --color-error: #A43C2D;
 
   /* ── Typography — families ───────────────────────────────── */
