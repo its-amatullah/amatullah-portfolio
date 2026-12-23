@@ -1,0 +1,41 @@
+/* Field Notes theme: loaded last on project pages so they match the home page */
+:root,body.studio-site{--paper:#edf0e6;--surface:#e3e8da;--lavender:#d8d1e8;--cherry:#426957;--cherry-deep:#2f4e40;--blush:#de775e;--ink:#19251f;--muted:#4c5a52;--line:#19251f30;--white:#faf9f2;--lime:#d6e87a;--coral:#de775e;
+--display:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+--color-bg:#edf0e6;--color-surface:#faf9f2;--color-surface-raise:#e3e8da;--color-border:#19251f30;--color-accent:#426957;--color-accent-lime:#426957;--color-accent-soft:#4c5a52;--color-accent-dim:#42695720;--color-accent-border:#42695766;--color-text-primary:#19251f;--color-text-secondary:#4c5a52;--color-text-muted:#4c5a52;--font-heading:'Fraunces',Georgia,serif;--font-serif:'Fraunces',Georgia,serif;--font-body:'DM Sans',sans-serif;--font-mono:'DM Sans',sans-serif}
+body.studio-site{background:var(--paper)}
+.fn-top{position:sticky;top:0;z-index:20;height:64px;padding:0 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#edf0e6ed;backdrop-filter:blur(12px)}
+.studio-site .fn-brand{font:600 20px var(--display)}
+.fn-top nav{display:flex;gap:23px}
+.studio-site .fn-top nav a{font-size:12px;position:relative;padding:4px 0}
+.fn-top nav a:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.fn-top nav a:hover:after{transform:scaleX(1)}
+.fn-progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--coral);z-index:30}
+.studio-site .cs-hero{background:var(--lime);border-bottom:1px solid var(--line)}
+.studio-site h1,.studio-site h2,.studio-site h3{font-family:var(--display)}
+.studio-site .cs-hero__title{font-weight:600;letter-spacing:-.055em}
+.studio-site .cs-hero__label,.studio-site .cs-hero__back,.studio-site .cs-hero__meta-label,.studio-site .cs-section__label{color:var(--cherry-deep)}
+.studio-site .cs-cover,.studio-site .cs-preview-frame{background:var(--white);border-color:var(--line)}
+.studio-site .cs-preview-bar{background:var(--lavender)}
+.studio-site .cs-version-tab.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.studio-site .cs-scope__item{background:var(--white);border:1px solid var(--line);border-radius:40px}
+.studio-site .cs-note{background:var(--lavender);border-color:var(--line)}
+.studio-site .cs-next{background:var(--coral);border-color:var(--line)}
+.studio-site .cs-next__label,.studio-site .cs-next__link{color:var(--ink)}
+.studio-site .cs-next__link:hover{color:var(--white)}
+.studio-site .cs-next__link svg{transition:translate .25s}.studio-site .cs-next__link:hover svg{translate:8px 0}
+.studio-site .fn-footer{background:var(--ink);color:var(--paper);padding:22px 6vw;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:11px}
+.fn-footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:0}
+.fn-cursor{position:fixed;left:0;top:0;width:0;height:0;z-index:100;pointer-events:none;display:none}
+.fn-cursor i{position:absolute;width:34px;height:34px;left:-17px;top:-17px;display:grid;place-items:center;border-radius:50%;background:var(--lime);border:1.5px solid var(--ink);box-shadow:2px 2px var(--coral);font:italic 600 18px var(--display);color:var(--ink);transition:scale .25s,background .2s,color .2s}
+.fn-cursor svg{position:absolute;width:48px;height:48px;left:-24px;top:-24px;rotate:-90deg}
+.fn-cursor circle{fill:none;stroke:var(--coral);stroke-width:2.5;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--scroll,0))}
+.fn-cursor.active i{scale:1.6;background:var(--coral);color:var(--white)}
+.fn-cursor.active svg{scale:1.45}
+html.fn-a .fn-cursor{display:block}
+html.fn-a,html.fn-a *{cursor:none!important}
+.fn-fx{opacity:0;translate:0 30px;transition:opacity .8s,translate .8s}.fn-fx.in{opacity:1;translate:0 0}
+html.calm *,html.calm *:before,html.calm *:after{animation:none!important;transition:none!important}
+html.calm .fn-fx,html.calm .reveal{opacity:1;translate:0 0;transform:none}
+@media(prefers-reduced-motion:reduce){.fn-fx{opacity:1;translate:0 0}}
+@media(max-width:760px){.fn-top nav{gap:10px}.studio-site .fn-top nav a{font-size:10px}}
+.studio-site .cs-hero__topline{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 20px;margin-bottom:16px}.studio-site .cs-hero__topline>*{margin:0}
